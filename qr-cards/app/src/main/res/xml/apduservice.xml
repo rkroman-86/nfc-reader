@@ -2,7 +2,7 @@
 <host-apdu-service xmlns:android="http://schemas.android.com/apk/res/android"
     android:description="@string/hce_desc"
     android:requireDeviceUnlock="false"
-    android:requireDeviceScreenOn="true">
+    android:requireDeviceScreenOn="false">
     <!-- Standard NFC Forum Type 4 Tag application AID -->
     <aid-group android:description="@string/hce_desc" android:category="other">
         <aid-filter android:name="D2760000850101" />
