@@ -68,6 +68,14 @@ class CardStore(context: Context) {
         get() = prefs.getString(KEY_ACTIVE, "") ?: ""
         set(v) = prefs.edit().putString(KEY_ACTIVE, v).apply()
 
+    // Diagnostic: the HCE service records when it was last queried by a reader.
+    var lastEmitTime: Long
+        get() = prefs.getLong("last_emit_time", 0L)
+        set(v) = prefs.edit().putLong("last_emit_time", v).apply()
+    var lastEmitUrl: String
+        get() = prefs.getString("last_emit_url", "") ?: ""
+        set(v) = prefs.edit().putString("last_emit_url", v).apply()
+
     companion object {
         private const val KEY_LIST = "list"
         private const val KEY_ACTIVE = "active_url"

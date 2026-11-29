@@ -30,6 +30,10 @@ class NdefHceService : HostApduService() {
             // SELECT by name (our application AID)
             if (p1 == 0x04) {
                 selectedNdef = false
+                // Diagnostic: record that a reader reached OUR service, and with which URL.
+                val store = CardStore(applicationContext)
+                store.lastEmitTime = System.currentTimeMillis()
+                store.lastEmitUrl = store.activeUrl.ifBlank { "(vide)" }
                 return SW_OK
             }
             // SELECT by file id: data holds the 2-byte file id at [5],[6]

@@ -116,6 +116,15 @@ fun MainScreen(vm: CardsViewModel) {
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     }
+                    if (vm.lastEmitText.value.isNotBlank()) {
+                        Text(
+                            vm.lastEmitText.value,
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            textAlign = TextAlign.Center,
+                            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 2.dp),
+                        )
+                    }
                 }
             }
         }

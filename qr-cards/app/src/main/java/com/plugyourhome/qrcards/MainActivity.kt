@@ -20,8 +20,21 @@ class CardsViewModel(app: Application) : AndroidViewModel(app) {
 
     val cards = mutableStateListOf<LinkCard>().apply { addAll(store.load()) }
     val loading = mutableStateListOf<Long>()
+    val lastEmitText = androidx.compose.runtime.mutableStateOf("")
 
     init { cards.firstOrNull()?.let { store.activeUrl = it.url } }
+
+    /** Diagnostic: show when the HCE service was last queried by a reader. */
+    fun refreshLastEmit() {
+        val t = store.lastEmitTime
+        lastEmitText.value = if (t > 0) {
+            val time = android.text.format.DateFormat.getTimeFormat(getApplication())
+                .format(java.util.Date(t))
+            "✅ QR Cards interrogé en NFC à $time → ${store.lastEmitUrl}"
+        } else {
+            "ℹ️ Aucune interrogation NFC de QR Cards détectée"
+        }
+    }
 
     private fun persist() = store.save(cards.toList())
     private fun idx(id: Long) = cards.indexOfFirst { it.id == id }
@@ -114,6 +127,7 @@ class MainActivity : ComponentActivity() {
     // always reads OUR NDEF URL (not PayPal or any other HCE app on the phone).
     override fun onResume() {
         super.onResume()
+        vm.refreshLastEmit()
         val adapter = NfcAdapter.getDefaultAdapter(this) ?: return
         runCatching {
             CardEmulation.getInstance(adapter)
