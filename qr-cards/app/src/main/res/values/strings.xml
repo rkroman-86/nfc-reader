@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">QR Cards</string>
+    <string name="hce_desc">Share a link by NFC tap</string>
+</resources>
