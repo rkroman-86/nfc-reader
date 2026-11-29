@@ -1,7 +1,10 @@
 package com.plugyourhome.qrcards
 
 import android.app.Application
+import android.content.ComponentName
 import android.net.Uri
+import android.nfc.NfcAdapter
+import android.nfc.cardemulation.CardEmulation
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -105,5 +108,22 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent { QrCardsTheme { MainScreen(vm) } }
+    }
+
+    // While QR Cards is on screen, make it the preferred card so another phone/reader
+    // always reads OUR NDEF URL (not PayPal or any other HCE app on the phone).
+    override fun onResume() {
+        super.onResume()
+        val adapter = NfcAdapter.getDefaultAdapter(this) ?: return
+        runCatching {
+            CardEmulation.getInstance(adapter)
+                .setPreferredService(this, ComponentName(this, NdefHceService::class.java))
+        }
+    }
+
+    override fun onPause() {
+        super.onPause()
+        val adapter = NfcAdapter.getDefaultAdapter(this) ?: return
+        runCatching { CardEmulation.getInstance(adapter).unsetPreferredService(this) }
     }
 }
