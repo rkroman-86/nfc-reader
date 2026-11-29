@@ -19,6 +19,7 @@ import androidx.compose.material.icons.filled.Image
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.Nfc
 import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -215,6 +216,14 @@ private fun CardFace(
                     Icon(Icons.Default.MoreVert, "Menu", tint = Color.White)
                 }
                 DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
+                    DropdownMenuItem(
+                        text = { Text("Partager / exporter l'image") },
+                        leadingIcon = { Icon(Icons.Default.Share, null) },
+                        onClick = {
+                            menu = false
+                            runCatching { CardExporter.share(ctx, card) }
+                        },
+                    )
                     DropdownMenuItem(
                         text = { Text("Choisir une image…") },
                         leadingIcon = { Icon(Icons.Default.Image, null) },
