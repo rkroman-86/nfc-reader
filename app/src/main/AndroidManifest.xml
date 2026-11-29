@@ -21,13 +21,9 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-            <!-- Lets the app open when a tag is scanned while it is closed -->
-            <intent-filter>
-                <action android:name="android.nfc.action.TECH_DISCOVERED" />
-            </intent-filter>
-            <meta-data
-                android:name="android.nfc.action.TECH_DISCOVERED"
-                android:resource="@xml/nfc_tech_filter" />
+            <!-- No TECH_DISCOVERED filter: the app no longer grabs tags in the
+                 background, so it won't pop up "configure this card" when another
+                 NFC device is detected. Reading still works via foreground reader mode. -->
         </activity>
 
         <!-- Phone-as-card: answers your own alarm reader with the active saved code -->
